@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* בסיס טיפוגרפי וניקוי */
+:root {
+  --bg-overlay: rgba(255, 255, 255, .06);
+  --glass-border: rgba(255, 255, 255, .25);
+  --glass-inner: rgba(255, 255, 255, .35);
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  /* רקע: קודם תמונה, עם גיבוי גרדיאנט */
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(255, 255, 255, .08), transparent 60%),
+    radial-gradient(1000px 500px at 80% 80%, rgba(0, 0, 0, .07), transparent 60%),
+    linear-gradient(120deg, #F0E6FF 0%, #DBC9FF 35%, #C9B7FF 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* נטען את התמונה אם קיימת */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/bg.webp"), url("/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: .55;          /* שקיפות רקע */
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* זכוכית כללית */
+.glass {
+  @apply backdrop-blur-xl bg-white/10 border border-white/25 rounded-2xl shadow-glass;
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-inner),
+    0 10px 40px rgba(0, 0, 0, .12);
+}
+
+/* כפתור זכוכית */
+.btn-glass {
+  @apply glass inline-flex items-center justify-center px-5 py-3 text-sm font-semibold text-white/95 transition;
+  @apply border-white/30 bg-white/10;
+}
+.btn-glass:hover {
+  @apply bg-white/15 shadow-lg;
+}
+.btn-glass:focus-visible {
+  @apply outline-none ring-2 ring-white/40;
+}
+.btn-lg {
+  @apply px-7 py-4 text-base rounded-2xl;
+}
+
+/* כרטיס זכוכית */
+.card-glass {
+  @apply glass p-6 md:p-8;
+}
+
+/* טיפוגרפיה עברית נקייה */
+.h1 {
+  @apply text-4xl md:text-6xl font-semibold tracking-tight text-white/95;
+}
+.h2 {
+  @apply text-2xl md:text-3xl font-semibold text-white;
+}
+.p {
+  @apply text-white/90 leading-8;
+}
+
+/* קווי הפרדה דקים */
+.hr-hairline {
+  height: 1px;
+  background: linear-gradient(to left, transparent, rgba(255, 255, 255, .45), transparent);
+}
+
+/* עדינות תנועה למי שלא מבטל תנועה */
+@media (prefers-reduced-motion: no-preference) {
+  .levitate {
+    animation: lev 12s ease-in-out infinite;
+  }
+  @keyframes lev {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+}
